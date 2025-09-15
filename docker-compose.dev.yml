@@ -1,0 +1,21 @@
+services:
+  mini-seller-console-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: mini-seller-console-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    restart: unless-stopped
+    networks:
+      - mini-seller-dev-network
+
+networks:
+  mini-seller-dev-network:
+    driver: bridge
