@@ -9,11 +9,17 @@ import { LeadsPage } from './pages/LeadsPage';
 import { OpportunitiesPage } from './pages/OpportunitiesPage';
 import { LoginPage } from './pages/LoginPage';
 
+/**
+ * Protected route wrapper - redirects unauthenticated users to login
+ */
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
 };
 
+/**
+ * Main application content with routing and layout
+ */
 const AppContent: React.FC = () => {
   return (
     <Routes>
@@ -40,6 +46,9 @@ const AppContent: React.FC = () => {
   );
 };
 
+/**
+ * Root application component with providers and routing
+ */
 function App() {
   return (
     <ErrorBoundary>

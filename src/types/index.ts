@@ -1,3 +1,8 @@
+/**
+ * TypeScript type definitions for the Mini Seller Console application
+ * Defines interfaces and types for leads, opportunities, and application state
+ */
+
 export interface Lead {
   id: string;
   name: string;

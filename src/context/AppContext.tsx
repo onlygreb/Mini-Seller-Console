@@ -3,6 +3,11 @@ import type { Lead, Opportunity, AppState } from '../types';
 import { mockLeads, simulateApiDelay, simulateApiFailure } from '../data/mockData';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
+/**
+ * Application context for managing global state
+ * Provides centralized state management for leads, opportunities, and API operations
+ */
+
 interface AppContextType {
   state: AppState;
   dispatch: React.Dispatch<AppAction>;

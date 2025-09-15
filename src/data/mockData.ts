@@ -1,5 +1,10 @@
 import type { Lead, Opportunity, LeadStatus, OpportunityStage, OpportunityComment } from '../types';
 
+/**
+ * Mock data generation utilities for development and testing
+ * Provides realistic sample data for leads and opportunities
+ */
+
 const leadStatuses: LeadStatus[] = ['new', 'contacted', 'qualified', 'unqualified', 'nurturing'];
 const sources = ['Website', 'Referral', 'Cold Call', 'Email Campaign', 'Social Media', 'Trade Show', 'Partner'];
 const companies = [
@@ -13,8 +18,10 @@ const names = [
   'Lisa Anderson', 'Robert Taylor', 'Jennifer Thomas', 'Christopher Jackson', 'Amanda White',
   'Daniel Harris', 'Jessica Martin', 'Matthew Thompson', 'Ashley Garcia', 'James Martinez'
 ];
-
-// Generate mock leads
+/**
+ * Generates mock lead data with realistic attributes
+ * @returns Array of 100 mock leads with random properties
+ */
 export const generateMockLeads = (): Lead[] => {
   return Array.from({ length: 100 }, (_, index) => {
     const createdAt = new Date();
@@ -34,7 +41,10 @@ export const generateMockLeads = (): Lead[] => {
   });
 };
 
-// Generate mock opportunities
+/**
+ * Generates mock opportunity data with realistic pipeline stages
+ * @returns Array of 25 mock opportunities with comments and stage progression
+ */
 export const generateMockOpportunities = (): Opportunity[] => {
   const stages: OpportunityStage[] = ['prospecting', 'qualification', 'proposal', 'negotiation', 'closed-won', 'closed-lost'];
   
@@ -44,7 +54,6 @@ export const generateMockOpportunities = (): Opportunity[] => {
     
     const stage = stages[Math.floor(Math.random() * stages.length)];
     
-    // Generate some sample comments for some opportunities
     const comments: OpportunityComment[] = [];
     if (Math.random() > 0.3) {
       const commentCount = Math.floor(Math.random() * 3) + 1;
@@ -75,14 +84,20 @@ export const generateMockOpportunities = (): Opportunity[] => {
   });
 };
 
-// Simulate API delay
+/**
+ * Simulates API delay for realistic loading states
+ * @param ms - Delay in milliseconds (default: 500ms)
+ */
 export const simulateApiDelay = (ms: number = 500): Promise<void> => {
   return new Promise(resolve => setTimeout(resolve, ms));
 };
 
-// Simulate API failure (for testing error states)
+/**
+ * Simulates occasional API failures for error handling testing
+ * @returns true if API should fail (10% chance when enabled)
+ */
 export const simulateApiFailure = (): boolean => {
-  const ENABLE_ERRORS = false; // Set to true if you want to test error handling
+  const ENABLE_ERRORS = false;
   return ENABLE_ERRORS && Math.random() < 0.1;
 };
 
@@ -224,10 +239,15 @@ export const updateLead = async (lead: Lead): Promise<Lead> => {
     updatedAt: new Date()
   };
   
-  // Save the updated lead to storage
   const existingLeads = getStoredLeads();
   const updatedLeads = existingLeads.map(l => l.id === lead.id ? updatedLead : l);
   saveLeads(updatedLeads);
   
   return updatedLead;
 };
+
+// Export generated mock data
+export const mockLeads = generateMockLeads();
+export const mockOpportunities = generateMockOpportunities();
+export const leads = mockLeads;
+export const opportunities = mockOpportunities;

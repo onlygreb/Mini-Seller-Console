@@ -61,7 +61,7 @@ A modern, lightweight sales management application built with React, TypeScript,
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/onlygreb/Mini-Seller-Console.git
    cd mini-seller-console
    ```
 

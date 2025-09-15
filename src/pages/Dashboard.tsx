@@ -10,6 +10,10 @@ import { ConvertLeadModal } from '../components/opportunities/ConvertLeadModal';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { EmptyState } from '../components/ui/EmptyState';
 
+/**
+ * Dashboard component - Main application interface for managing leads and opportunities
+ * Provides unified view with lead management, opportunity tracking, and conversion capabilities
+ */
 export const Dashboard: React.FC = () => {
   const [state, setState] = useState<AppState>({
     leads: [],
@@ -23,12 +27,9 @@ export const Dashboard: React.FC = () => {
   const [isDetailPanelOpen, setIsDetailPanelOpen] = useState(false);
   const [isConvertModalOpen, setIsConvertModalOpen] = useState(false);
   const [isAddLeadModalOpen, setIsAddLeadModalOpen] = useState(false);
-  // const [error, setError] = useState<string | null>(null); // Unused for now
 
-  // Persist opportunities in localStorage
   const [storedOpportunities, setStoredOpportunities] = useLocalStorage<Opportunity[]>('opportunities', []);
 
-  // Load initial data
   useEffect(() => {
     loadLeads();
     setState(prev => ({ ...prev, opportunities: storedOpportunities }));
@@ -38,10 +39,8 @@ export const Dashboard: React.FC = () => {
     setState(prev => ({ ...prev, isLoading: true, error: undefined }));
     
     try {
-      // Simulate API delay
       await simulateApiDelay(800);
       
-      // Simulate API failure occasionally
       if (simulateApiFailure()) {
         throw new Error('Failed to load leads. Please try again.');
       }
